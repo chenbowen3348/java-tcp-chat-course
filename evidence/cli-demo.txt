@@ -1,0 +1,35 @@
+server < LISTENING	127.0.0.1	58509
+client A < Connected. Start with /login <name>.
+client A < /login <name>   /join <room>   /rooms   /quit   /help
+client A < Type a message to send. Use // to send a leading slash.
+client B < Connected. Start with /login <name>.
+client B < /login <name>   /join <room>   /rooms   /quit   /help
+client B < Type a message to send. Use // to send a leading slash.
+client A > /login alice
+client A < OK	LOGIN	alice
+client B > /login bob
+client B < OK	LOGIN	bob
+client A > /join lab
+client A < OK	JOIN	lab
+client B > /join lab
+client B < OK	JOIN	lab
+client A > 你好，实验组！
+client A < [lab] alice: 你好，实验组！
+client B < [lab] alice: 你好，实验组！
+client A > /rooms
+client A < Rooms: lab,lobby
+client B > /join lobby
+client B < OK	JOIN	lobby
+client A > 此消息只发给 lab
+client A < [lab] alice: 此消息只发给 lab
+client B > /rooms
+client B < Rooms: lab,lobby
+client A > /quit
+client A < Goodbye.
+client A process exit code 0
+client B > /rooms
+client B < Rooms: lobby
+client B > /quit
+client B < Goodbye.
+client B process exit code 0
+PASS Two ClientMain processes completed the demo

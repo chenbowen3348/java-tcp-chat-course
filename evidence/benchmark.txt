@@ -1,0 +1,9 @@
+Java 21.0.12.1+1-LTS | Windows 11 10.0 | amd64
+TCP 127.0.0.1, separate server JVM, 50 warm-up + 200 measured messages per client
+Same lobby; 32-byte ASCII body; one send in flight per client; 5 ms pause after each echo.
+RTT = client timestamp before write to receipt of its own MSG frame.
+All receivers verify the sequence and payload of every sender.
+P95 = nearest rank; rate includes pacing and ends at the last delivery.
+clients  sent  own_echoes  deliveries  median_ms  p95_ms   max_ms    elapsed_s  msgs_per_s
+      1   200         200         200      0.514    1.022    3.254       1.2568       159.1
+      8  1600        1600       12800      0.367    0.881    5.350       1.2399      1290.4

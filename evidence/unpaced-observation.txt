@@ -1,0 +1,20 @@
+Exploratory unpaced loopback observation
+
+The trial used the same localhost server and same-room echo workload as
+ChatBenchmark, with no pause between receipt of an own echo and the next send.
+One command per sender could be awaiting its own echo at a time.
+
+The one-client case completed. In an eight-client trial the warm-up timed out.
+In another eight-client trial, the measured phase did not complete. One receiver
+observed EOF, other receivers timed out while waiting for their expected
+broadcasts, and a sender did not receive its own echo at zero-based round 103.
+The failed trial produced no valid eight-client latency or rate figure.
+
+The uninstrumented server did not record the disconnection cause in these trials.
+A separate run of the eight-client unpaced workload used an isolated server
+build with a diagnostic marker at the output-queue-full branch. It emitted
+OUTBOX_OVERFLOW, confirming that this branch can be reached under that workload.
+See overflow-diagnostic.txt for the instrumented trials.
+
+The runs do not establish a capacity threshold. The separate benchmark.txt
+records the workload with a 5 ms pause after each own echo.

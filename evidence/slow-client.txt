@@ -1,0 +1,7 @@
+LISTENING	127.0.0.1	57538
+slow and fast are in lobby. slow stops reading after login.
+Local receive buffer of slow socket: 1024 bytes
+probe initially attempts LOGIN slow -> ERR NAME_TAKEN
+After 180 2000-byte bodies and 180 correct fast echoes, probe LOGIN slow -> OK LOGIN slow
+fast and probe both received the follow-up broadcast
+PASS Slow connection evicted, session name reclaimed, lobby remained responsive

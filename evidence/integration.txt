@@ -1,0 +1,19 @@
+Java 21.0.12.1+1-LTS | Windows 11 10.0 | amd64
+Real TCP on 127.0.0.1, ServerMain child JVM, ephemeral ports
+PASS A01 startup, authentication and default lobby
+PASS A02 concurrent duplicate login and name reuse
+DEMO Alice joined study, Bob joined study, Carol remained in lobby
+DEMO Alice -> SAY | 同学们好，网络编程实验开始！
+DEMO Alice <- MSG | study | Alice | 同学们好，网络编程实验开始！
+DEMO Bob   <- MSG | study | Alice | 同学们好，网络编程实验开始！
+DEMO Carol <- no frame during 350 ms observation
+PASS A03 Chinese message and room isolation
+PASS A04 sorted room list and collection of empty rooms
+PASS A05 business errors and exact message boundary
+PASS A06 split UTF-8, coalesced commands, CRLF and exact frame limit
+PASS A07 oversized frame and malformed UTF-8 close the session
+PASS A08 64 admitted connections and capacity recovers
+PASS A09 interactive ClientMain workflow
+PASS R01 eight simultaneous room senders reach every member
+PASS R02 reset removes membership and permits reconnect
+PASS 11/11 integration scenarios
